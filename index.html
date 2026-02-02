@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BG Webdesign | Professionelle Webseiten</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #0b1120;
+            color: white;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            padding: 120px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #2563eb, #0ea5e9);
+            animation: fadeIn 1.5s ease;
+        }
+
+        h1 {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            max-width: 750px;
+            margin: auto;
+            color: #cbd5e1;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 28px;
+            margin-top: 25px;
+            background: #22c55e;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #16a34a;
+            transform: scale(1.05);
+        }
+
+        section {
+            padding: 90px 20px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: #334155;
+        }
+
+        .highlight {
+            color: #38bdf8;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #020617;
+            text-align: center;
+            padding: 40px 20px;
+            color: #94a3b8;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Professionelle Webseiten für Unternehmen</h1>
+    <p>Moderner Online-Auftritt, der Vertrauen schafft und neue Kunden gewinnt.</p>
+    <a href="#kontakt" class="button">Kostenlose Anfrage starten</a>
+</header>
+
+<section>
+    <h2>Über mich</h2>
+    <p>Mein Name ist <span class="highlight">Bertalan Györfi</span>.  
+    Ich entwickle moderne, schnelle und professionell gestaltete Webseiten für Unternehmen, die online überzeugen möchten.</p>
+</section>
+
+<section>
+    <h2>Meine Leistungen</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Business Webseiten</h3>
+            <p>Professionelle Webseiten, die Vertrauen aufbauen.</p>
+        </div>
+        <div class="card">
+            <h3>Modernes Design</h3>
+            <p>Zeitgemäße Gestaltung für starken ersten Eindruck.</p>
+        </div>
+        <div class="card">
+            <h3>Mobil-Optimiert</h3>
+            <p>Perfekte Darstellung auf allen Geräten.</p>
+        </div>
+        <div class="card">
+            <h3>Betreuung</h3>
+            <p>Unterstützung auch nach Fertigstellung.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Warum mit mir arbeiten?</h2>
+    <div class="grid">
+        <div class="card">✔ Modernes Auftreten</div>
+        <div class="card">✔ Schnelle Umsetzung</div>
+        <div class="card">✔ Faire Preise</div>
+        <div class="card">✔ Persönlicher Kontakt</div>
+    </div>
+</section>
+
+<section id="kontakt">
+    <h2>Kontakt</h2>
+    <p>Bereit für eine professionelle Website? Schreiben Sie mir für eine unverbindliche Anfrage.</p>
+    <p><strong>Email:</strong> bercike@outlook.de</p>
+
+    <div style="text-align:center; margin-top:20px;">
+        <a href="mailto:bercike@outlook.de" class="button">Jetzt Kontakt aufnehmen</a>
+    </div>
+</section>
+
+
+<footer>
+    <p>© 2026 BG Webdesign | Bertalan Györfi</p>
+</footer>
+
+<script>
+    const sections = document.querySelectorAll("section");
+
+    window.addEventListener("scroll", () => {
+        sections.forEach(section => {
+            const position = section.getBoundingClientRect().top;
+            const screenHeight = window.innerHeight;
+
+            if (position < screenHeight - 100) {
+                section.classList.add("visible");
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
